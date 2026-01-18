@@ -1,0 +1,800 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Antojitos de Charo — Picarones artesanales (aros) con sabor peruano, listos para alegrarte el día." />
+  <title>Antojitos de Charo | Picarones</title>
+
+  <style>
+    :root{
+      --bg: #0b0d12;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.08);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.72);
+      --subtle: rgba(255,255,255,.10);
+      --border: rgba(255,255,255,.14);
+
+      --gold: #f6d57a;
+      --amber: #ffb24a;
+      --copper: #d8794c;
+      --mint: #53f2c5;
+
+      --shadow: 0 20px 60px rgba(0,0,0,.55);
+      --shadow2: 0 10px 30px rgba(0,0,0,.35);
+
+      --radius: 18px;
+      --radius2: 14px;
+      --max: 1120px;
+
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{ box-sizing: border-box; }
+    html, body { height: 100%; }
+    body{
+      margin: 0;
+      font-family: var(--font);
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 10% 5%, rgba(255,178,74,.16), transparent 55%),
+                  radial-gradient(900px 550px at 80% 0%, rgba(83,242,197,.10), transparent 60%),
+                  radial-gradient(900px 650px at 50% 110%, rgba(216,121,76,.12), transparent 60%),
+                  linear-gradient(180deg, #080a10 0%, #0b0d12 35%, #080a10 100%);
+      overflow-x: hidden;
+    }
+
+    a{ color: inherit; text-decoration: none; }
+    img{ max-width: 100%; display: block; }
+    button{ font-family: inherit; }
+
+    .wrap{ width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+
+    /* Top Nav */
+    .nav{
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(10px);
+      background: rgba(11,13,18,.55);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav-inner{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 14px;
+    }
+    .brand{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 220px;
+    }
+    .logo{
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(246,213,122,.85), transparent 55%),
+        radial-gradient(circle at 70% 70%, rgba(83,242,197,.55), transparent 60%),
+        linear-gradient(145deg, rgba(255,178,74,.45), rgba(216,121,76,.25));
+      box-shadow: 0 10px 25px rgba(0,0,0,.25);
+      border: 1px solid rgba(255,255,255,.14);
+      position: relative;
+      overflow: hidden;
+    }
+    .logo:after{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background: conic-gradient(from 180deg, transparent, rgba(255,255,255,.25), transparent);
+      animation: spin 5s linear infinite;
+    }
+    @keyframes spin{ to { transform: rotate(360deg); } }
+
+    .brand h1{
+      margin: 0;
+      font-size: 14px;
+      letter-spacing: .5px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .brand p{
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav-actions{
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill{
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      color: rgba(255,255,255,.85);
+      font-size: 13px;
+      box-shadow: 0 10px 25px rgba(0,0,0,.12);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      user-select: none;
+    }
+    .pill:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.16);
+    }
+    .dot{
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 4px rgba(83,242,197,.14);
+      flex: 0 0 auto;
+    }
+
+    .cta-mini{
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: linear-gradient(135deg, rgba(246,213,122,.22), rgba(255,178,74,.16), rgba(83,242,197,.10));
+      color: rgba(255,255,255,.92);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .15s ease, filter .15s ease, border-color .15s ease;
+    }
+    .cta-mini:hover{
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      border-color: rgba(255,255,255,.22);
+    }
+
+    /* Hero */
+    .hero{
+      padding: 54px 0 26px;
+      position: relative;
+    }
+    .grid-hero{
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 26px;
+      align-items: center;
+    }
+    .hero-card{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-card::before{
+      content:"";
+      position:absolute;
+      inset: -2px;
+      background: radial-gradient(500px 240px at 12% 18%, rgba(246,213,122,.22), transparent 60%),
+                  radial-gradient(420px 260px at 80% 10%, rgba(83,242,197,.16), transparent 60%),
+                  radial-gradient(520px 260px at 70% 85%, rgba(216,121,76,.18), transparent 62%);
+      pointer-events:none;
+    }
+    .hero-inner{
+      position: relative;
+      padding: 30px 28px;
+    }
+
+    .badge{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.22);
+      border: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.88);
+      font-size: 13px;
+      width: fit-content;
+    }
+    .badge .ring{
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 2px solid rgba(246,213,122,.9);
+      box-shadow: 0 0 0 5px rgba(246,213,122,.14);
+      background: rgba(255,178,74,.08);
+    }
+
+    /* Requirement says header title: Fashion Store (keep exactly) */
+    .hero h2{
+      margin: 14px 0 10px;
+      font-size: clamp(32px, 4.2vw, 52px);
+      letter-spacing: -.6px;
+      line-height: 1.04;
+    }
+    .hero p.lead{
+      margin: 0;
+      color: rgba(255,255,255,.78);
+      font-size: clamp(14px, 1.6vw, 18px);
+      line-height: 1.55;
+      max-width: 60ch;
+    }
+
+    .hero-actions{
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .btn{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color: rgba(255,255,255,.92);
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 14px;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease, filter .15s ease;
+      user-select: none;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.22);
+    }
+    .btn-primary{
+      border: 1px solid rgba(255,255,255,.18);
+      background: linear-gradient(135deg, rgba(83,242,197,.22), rgba(255,178,74,.18), rgba(246,213,122,.10));
+      box-shadow: var(--shadow2);
+    }
+    .btn-primary:hover{ filter: brightness(1.06); }
+
+    .hero-side{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: var(--shadow2);
+      overflow: hidden;
+      position: relative;
+    }
+    .hero-side::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(420px 260px at 50% 0%, rgba(255,178,74,.18), transparent 60%),
+                  radial-gradient(380px 260px at 20% 65%, rgba(83,242,197,.12), transparent 62%),
+                  radial-gradient(420px 260px at 90% 80%, rgba(216,121,76,.16), transparent 62%);
+      pointer-events:none;
+    }
+    .hero-side-inner{
+      position: relative;
+      padding: 18px;
+    }
+    .hero-media{
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      aspect-ratio: 16 / 11;
+      position: relative;
+    }
+    .hero-media img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.05) contrast(1.05);
+      transform: scale(1.02);
+    }
+    .hero-media .overlay{
+      position:absolute;
+      inset:0;
+      background: linear-gradient(180deg, rgba(0,0,0,.0), rgba(0,0,0,.18), rgba(0,0,0,.40));
+    }
+    .hero-stats{
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .stat{
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+    }
+    .stat b{
+      display:block;
+      font-size: 16px;
+      letter-spacing: -.2px;
+    }
+    .stat span{
+      display:block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: rgba(255,255,255,.74);
+    }
+
+    /* Section */
+    .section{
+      padding: 22px 0 70px;
+    }
+    .section-head{
+      display:flex;
+      align-items:flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 18px 0 16px;
+      flex-wrap: wrap;
+    }
+    .section-head h3{
+      margin: 0;
+      font-size: clamp(20px, 2.2vw, 28px);
+      letter-spacing: -.3px;
+    }
+    .section-head p{
+      margin: 0;
+      color: rgba(255,255,255,.72);
+      font-size: 14px;
+      line-height: 1.4;
+      max-width: 62ch;
+    }
+
+    /* Products */
+    .products{
+      display:grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .card{
+      border-radius: var(--radius2);
+      border: 1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.035));
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(0,0,0,.35);
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+      display:flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+    .card:hover{
+      transform: translateY(-3px);
+      border-color: rgba(255,255,255,.20);
+      background: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.04));
+    }
+    .thumb{
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: rgba(255,255,255,.04);
+      overflow: hidden;
+    }
+    .thumb img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+    }
+    .price-tag{
+      position:absolute;
+      left: 10px;
+      bottom: 10px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(0,0,0,.35);
+      backdrop-filter: blur(8px);
+      font-weight: 900;
+      letter-spacing: .2px;
+      font-size: 13px;
+    }
+    .card-body{
+      padding: 14px 14px 12px;
+      display:flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .card h4{
+      margin: 0;
+      font-size: 15px;
+      letter-spacing: -.2px;
+      line-height: 1.2;
+    }
+    .card p{
+      margin: 0;
+      color: rgba(255,255,255,.72);
+      font-size: 13px;
+      line-height: 1.45;
+      flex: 1;
+    }
+    .card-footer{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 14px 14px;
+    }
+    .meta{
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      color: rgba(255,255,255,.70);
+      font-size: 12px;
+      user-select: none;
+    }
+    .meta .chip{
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+
+    .buy{
+      flex: 0 0 auto;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: linear-gradient(135deg, rgba(246,213,122,.20), rgba(255,178,74,.14), rgba(83,242,197,.10));
+      color: rgba(255,255,255,.94);
+      font-weight: 900;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform .15s ease, filter .15s ease, border-color .15s ease;
+      box-shadow: 0 12px 30px rgba(0,0,0,.22);
+      white-space: nowrap;
+    }
+    .buy:hover{
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+      border-color: rgba(255,255,255,.24);
+    }
+
+    /* Footer */
+    footer{
+      border-top: 1px solid rgba(255,255,255,.10);
+      padding: 24px 0 36px;
+      color: rgba(255,255,255,.70);
+    }
+    .footer-grid{
+      display:flex;
+      align-items:flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .fine{
+      font-size: 12px;
+      line-height: 1.45;
+      max-width: 80ch;
+    }
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(10,12,18,.75);
+      backdrop-filter: blur(10px);
+      color: rgba(255,255,255,.92);
+      box-shadow: 0 16px 60px rgba(0,0,0,.55);
+      display: none;
+      gap: 10px;
+      align-items: center;
+      max-width: min(560px, calc(100% - 24px));
+      font-size: 13px;
+      line-height: 1.35;
+      z-index: 50;
+    }
+    .toast.show{ display:flex; animation: pop .18s ease-out; }
+    @keyframes pop{
+      from{ opacity:0; transform: translateX(-50%) translateY(8px) scale(.98); }
+      to{ opacity:1; transform: translateX(-50%) translateY(0) scale(1); }
+    }
+    .toast .toast-dot{
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 5px rgba(246,213,122,.14);
+      flex: 0 0 auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px){
+      .products{ grid-template-columns: repeat(3, 1fr); }
+      .grid-hero{ grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px){
+      .wrap{ width: min(var(--max), calc(100% - 28px)); }
+      .hero{ padding: 34px 0 18px; }
+      .hero-inner{ padding: 22px 18px; }
+      .hero-side-inner{ padding: 14px; }
+      .hero-stats{ grid-template-columns: 1fr; }
+      .products{ grid-template-columns: 1fr; }
+      .brand{ min-width: auto; }
+      .nav-actions{ width: 100%; justify-content: flex-start; }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce){
+      *{ scroll-behavior: auto !important; }
+      .logo:after{ animation: none; }
+      .card, .btn, .buy, .pill, .cta-mini{ transition: none !important; }
+      .toast.show{ animation: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav" aria-label="Barra superior">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#inicio" aria-label="Ir al inicio">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Antojitos de Charo</h1>
+          <p>Picarones en forma de aros • Calientitos</p>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <span class="pill" title="Hecho con cariño y aceite que no juzga">
+          <span class="dot" aria-hidden="true"></span>
+          Pedido rápido por WhatsApp
+        </span>
+        <button class="cta-mini" type="button" id="btnVerAntojitos">Ver antojitos</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="wrap grid-hero">
+        <div class="hero-card">
+          <div class="hero-inner">
+            <div class="badge">
+              <span class="ring" aria-hidden="true"></span>
+              Recién hechos, recién felices.
+            </div>
+
+            <!-- Requirement #3: Title must be exactly "Fashion Store" -->
+            <h2>Antojitos de Charo</h2>
+
+            <p class="lead">
+              Antojitos de Charo trae picarones en forma de aros, doraditos por fuera y suaves por dentro.
+              Pide en un clic y deja que el antojo haga el resto (no se negocia con el antojo).
+            </p>
+
+            <div class="hero-actions">
+              <button class="btn btn-primary" type="button" id="btnScrollProductos">
+                🍩 Ver principales antojitos
+              </button>
+              <button class="btn" type="button" id="btnCopiarNumero">
+                📲 Copiar número WhatsApp
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-side" aria-label="Vista previa">
+          <div class="hero-side-inner">
+            <div class="hero-media">
+              <img
+                src="https://i.imgur.com/j7u6kxt.jpeg"
+                alt="Imagen referencial de producto"
+                loading="lazy"
+              />
+              <div class="overlay" aria-hidden="true"></div>
+            </div>
+
+            <div class="hero-stats" aria-label="Beneficios">
+              <div class="stat">
+                <b>WhatsApp directo</b>
+                <span>Mensaje listo en un clic.</span>
+              </div>
+              <div class="stat">
+                <b>Porciones a gusto</b>
+                <span>Para uno… o para “probar”.</span>
+              </div>
+              <div class="stat">
+                <b>Sabor casero</b>
+                <span>El antojo aprueba.</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="productos">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h3>Principales Antojitos</h3>
+            <p>
+              Elige tu favorito y haz tu pedido por WhatsApp con el mensaje ya preparado (cero estrés, puro antojo).
+            </p>
+          </div>
+        </div>
+
+        <div class="products" id="productsGrid" aria-label="Listado de productos">
+          <!-- Cards injected by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div class="fine">
+        <strong>Antojitos de Charo</strong><br/>
+        Picarones en forma de aros para alegrarte el día. Contacto al número <code>+51920892076</code> WhatsApp.
+      </div>
+      <div class="fine">
+        <span>© <span id="year"></span> • Hecho con HTML, CSS y JS (sin librerías).</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot" aria-hidden="true"></span>
+    <span id="toastText">Listo.</span>
+  </div>
+
+  <script>
+    // ====== CONFIG ======
+    // Reemplaza este número por tu WhatsApp real en formato internacional SIN +, espacios ni guiones.
+    // Ej: +51987654321 -> "51987654321"
+    const WHATSAPP_NUMBER = "51930892076";
+
+    // Productos (puedes editar nombres, precios y descripciones)
+    const PRODUCTS = [
+      {
+        name: "Picarones Clásicos (4 aros)",
+        price: "S/ 4.00",
+        desc: "La base de todo antojo serio: Presentación Clasidca de 04 Aros con rica miel de frutas.",
+        img: "https://i.imgur.com/j7u6kxt.jpeg",
+        tag: "Más pedido"
+      },
+      {
+        name: "Picarones con un Extra (5 aros)",
+        price: "S/ 5.00",
+        desc: "Cuando el antojo dice: “sí, pero me quedo chico ” (y uno obedece).",
+        img: "https://i.imgur.com/CsAlDS0.png",
+        tag: "Con uno extra"
+      },
+      {
+        name: "Super Picarones (6 aros)",
+        price: "S/ 6.00",
+        desc: "Para compartir… o para “guardar” (spoiler: no se guarda).",
+        img: "https://i.imgur.com/rXdXtxs.jpeg",
+        tag: "Extra Grande"
+      },
+      {
+        name: "Rica Chicha Moradas",
+        price: "S/ 3.00",
+        desc: "Nada mejora para acompañar el rico Picaron que uan refrescante Chicha.",
+        img: "https://i.imgur.com/2KeRGtT.jpeg",
+        tag: "Textura top"
+      },
+      {
+        name: "Rico Café Caliente",
+        price: "S/ 3.00",
+        desc: "Ideal para acompañar ese rico picaron. (Spoiler: te enamoras de esa pareja).",
+        img: "https://i.imgur.com/NxAG0rn.jpeg",
+        tag: "Nuevo"
+      }
+    ];
+
+    // ====== HELPERS ======
+    function encodeWhatsAppText(text){
+      return encodeURIComponent(text);
+    }
+
+    function buildWhatsAppLink(productName, price){
+      const msg = `Hola, estoy interesado en este producto: ${productName}. Precio: ${price}.`;
+      const encoded = encodeWhatsAppText(msg);
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+    }
+
+    function showToast(message){
+      const toast = document.getElementById("toast");
+      const toastText = document.getElementById("toastText");
+      toastText.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function scrollToProducts(){
+      const el = document.getElementById("productos");
+      if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+
+    // ====== RENDER ======
+    function renderProducts(){
+      const grid = document.getElementById("productsGrid");
+      grid.innerHTML = "";
+
+      PRODUCTS.forEach((p, idx) => {
+        const link = buildWhatsAppLink(p.name, p.price);
+
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="thumb">
+            <img src="${p.img}" alt="${p.name}" loading="lazy">
+            <div class="price-tag">${p.price}</div>
+          </div>
+
+          <div class="card-body">
+            <h4>${p.name}</h4>
+            <p>${p.desc}</p>
+          </div>
+
+          <div class="card-footer">
+            <div class="meta">
+              <span class="chip">${p.tag || "Antojo"}</span>
+              <span class="chip">Aros</span>
+            </div>
+            <button class="buy" type="button" data-idx="${idx}">
+              Comprar ahora
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Events
+      grid.querySelectorAll(".buy").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          const i = Number(e.currentTarget.getAttribute("data-idx"));
+          const p = PRODUCTS[i];
+
+          if (!WHATSAPP_NUMBER || WHATSAPP_NUMBER.includes("X")) {
+            showToast("Ojo: reemplaza WHATSAPP_NUMBER (51XXXXXXXXX) por tu número real para que el WhatsApp funcione.");
+          } else {
+            showToast(`Abriendo WhatsApp para: ${p.name}`);
+          }
+
+          const url = buildWhatsAppLink(p.name, p.price);
+          window.open(url, "_blank", "noopener,noreferrer");
+        });
+      });
+    }
+
+    // ====== INIT ======
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("btnScrollProductos").addEventListener("click", scrollToProducts);
+    document.getElementById("btnVerAntojitos").addEventListener("click", scrollToProducts);
+
+    document.getElementById("btnCopiarNumero").addEventListener("click", async () => {
+      const toCopy = (WHATSAPP_NUMBER || "").startsWith("51") ? `+${WHATSAPP_NUMBER}` : WHATSAPP_NUMBER;
+      try{
+        await navigator.clipboard.writeText(toCopy);
+        showToast("Número copiado. Ahora sí, que viva el antojo 😄");
+      }catch{
+        showToast("No pude copiar automáticamente (tu navegador bloqueó el permiso).");
+      }
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>
+```
